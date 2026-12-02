@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدينة المعرفة</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1f2a37;--mute:#6b7280;--acc:#0f766e;--acc2:#f59e0b;--bad:#dc2626;--line:#e5e0d3;--plot:#e8efe4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232f;--ink:#e8edf2;--mute:#94a3b8;--acc:#2dd4bf;--acc2:#fbbf24;--bad:#f87171;--line:#2a3846;--plot:#1d2d28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#18232f;--ink:#e8edf2;--mute:#94a3b8;--acc:#2dd4bf;--acc2:#fbbf24;--bad:#f87171;--line:#2a3846;--plot:#1d2d28;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;max-width:480px;margin-inline:auto;padding:16px}
+h1{font-size:22px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.coins{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-weight:700}
+.banner{background:var(--acc2);color:#1f2a37;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.city{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;transition:filter .6s}
+.city.wilt{filter:grayscale(.9) brightness(.85)}
+.plot{aspect-ratio:1;background:var(--plot);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px}
+.plot small{font-size:11px;color:var(--mute);margin-top:2px}
+.plot.new{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.stat{color:var(--mute);font-size:13px;margin:8px 2px 14px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;background:var(--acc);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:16px;margin-bottom:10px}
+:root[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#06201d}
+.shop{display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);text-align:start;width:100%}
+.item b{font-size:26px}.item span{flex:1}.item em{font-style:normal;color:var(--mute);font-size:13px;display:block}
+.item:disabled{opacity:.45}
+h2{font-size:16px;margin:18px 0 8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.q h3{margin:0 0 12px;font-size:20px;line-height:1.5}
+.q .en{direction:ltr;display:inline-block;color:var(--acc);font-weight:800}
+.opt{display:block;width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;margin-bottom:8px;font-size:17px}
+.opt.ok{background:#16a34a;color:#fff;border-color:#16a34a}
+.opt.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;margin-top:6px}
+.hide{display:none}
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));max-width:480px;margin-inline:auto}
+#intro.hide{display:none}
+#iskip{align-self:flex-end}
+.isc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.ie{font-size:96px}
+.isc h2{font-size:24px;margin:8px 0}
+.isc p{color:var(--mute);margin:0;font-size:17px;padding:0 12px;line-height:1.7}
+.isc.in .ie{animation:bounce .8s}
+.isc.in h2,.isc.in p{animation:fade .7s both}
+@keyframes bounce{0%{transform:scale(.2) rotate(-20deg);opacity:0}60%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ictl{display:flex;justify-content:space-between;align-items:center}
+.idots{display:flex;gap:6px}.idots i{width:26px;height:5px;border-radius:3px;background:var(--line)}.idots i.on{background:var(--acc)}
+.lb p{line-height:1.9;margin:0 0 8px}.lb ul{padding-inline-start:20px;line-height:1.9;margin:8px 0 16px}
+</style>
+</head>
+<body>
+<div class="top"><h1>🏙️ مدينة المعرفة</h1><div class="coins">🪙 <span id="coins">0</span></div></div>
+
+<div id="home">
+  <div id="banner" class="banner hide">🥀 مدينتك بدأت تذبل لأنك غبت! أكمل أي درس بنتيجة جيدة لتحييها.</div>
+  <div id="city" class="city"></div>
+  <div class="stat"><span id="stat"></span><div class="bar"><i id="bar"></i></div></div>
+  <h2>📖 اختر درساً</h2><div class="shop" id="secs"></div>
+  <button class="link" id="replay">🎬 شاهد فيديو الشرح</button>
+  <h2>🏗️ ابنِ في مدينتك</h2>
+  <div class="shop" id="shop"></div>
+</div>
+
+<div id="quiz" class="hide">
+  <div class="stat"><span id="prog"></span><div class="bar"><i id="pbar"></i></div></div>
+  <div class="q"><h3 id="qt"></h3><div id="opts"></div></div>
+  <button class="link" id="quit">رجوع للمدينة</button>
+</div>
+
+<div id="lesson" class="hide"><div class="q"><h3 id="lt"></h3><div id="lb" class="lb"></div><button class="btn" id="lgo">ابدأ الأسئلة ✏️</button></div><button class="link" id="lvid">🎬 أعد الفيديو</button> <button class="link" id="lback">رجوع للمدينة</button></div>
+<div id="intro" class="hide"><button id="iskip" class="link">تخطي ✕</button><div id="isc" class="isc"><div id="ie" class="ie"></div><h2 id="ih"></h2><p id="ip"></p></div><div class="ictl"><div id="idots" class="idots"></div><button id="ipause" class="link">⏸</button></div></div>
+<div id="done" class="hide">
+  <div class="q" style="text-align:center">
+    <div style="font-size:48px" id="de">🎉</div>
+    <h3 id="dt"></h3>
+    <p id="dp" style="color:var(--mute)"></p>
+    <button class="btn" id="back">العودة للمدينة</button>
+  </div>
+</div>
+
+<script>
+var W=[["عند زيادة تركيز المتفاعلات في نظام متزن، يتجه التفاعل نحو:","تكوين النواتج",["تكوين المتفاعلات","لا يتأثر إطلاقاً","يتوقف تماماً"]],["قيمة pH للمحلول المتعادل عند ٢٥°س:","7",["0","14","1"]],["أي مما يلي حمض قوي؟","HCl",["CH3COOH","H2CO3","HF"]],["في الخلية الجلفانية تحدث الأكسدة عند:","الأنود",["الكاثود","القنطرة الملحية","المحلول فقط"]],["الصيغة العامة للألكانات:","CnH2n+2",["CnH2n","CnH2n-2","CnHn"]],["المجموعة الوظيفية في الكحولات:","مجموعة الهيدروكسيل (OH)",["مجموعة الكربوكسيل (COOH)","مجموعة الكربونيل (CHO)","مجموعة الأمين (NH2)"]],["ثابت الاتزان Kc يتغير بتغير:","درجة الحرارة",["التركيز","الضغط","العامل الحفاز"]],["العامل الحفاز:","يزيد سرعة التفاعل دون أن يُستهلك",["يزيد كمية الناتج النهائية","يرفع طاقة النواتج","يُستهلك بالكامل في التفاعل"]],["ما اسم المركب CH3-CH2-CH3؟","بروبان",["إيثان","بيوتان","بروبين"]],["الرابطة التساهمية الثنائية بين الكربونات توجد في:","الألكينات",["الألكانات","الألكانات الحلقية (مثل السيكلوهكسان)","كلها لا تحتويها"]],["الحمض حسب تعريف برونستد-لوري هو:","مانح للبروتون",["مستقبل للبروتون","مانح للإلكترونات","مستقبل للنيوترونات"]],["عدد تأكسد الأكسجين في معظم مركباته:","سالب 2",["موجب 2","صفر","سالب 1"]],["ينتج الإستر من تفاعل:","حمض كربوكسيلي مع كحول",["ألدهيد مع ماء","ألكان مع هالوجين","كحول مع قاعدة"]],["الأنود في الخلية الإلكتروليتية قطب:","موجب",["سالب","متعادل","لا يشارك في التفاعل"]],["وحدة قياس التركيز المولاري:","mol/L",["g/mol","L/mol","g/L"]]];
+W.push(["كم عدد مولات HCl في 0.5 لتر من محلول تركيزه 2 mol/L؟","1 mol",["0.25 mol","4 mol","2.5 mol"]],["تركيز أيون الهيدرونيوم في محلول 0.001 mol/L، فما قيمة pH؟","3",["11","7","1"]],["ما عدد تأكسد المنغنيز Mn في المركب KMnO4؟","موجب 7",["موجب 4","موجب 2","موجب 6"]],["في التفاعل Zn + Cu²⁺ → Zn²⁺ + Cu، العامل المختزل هو:","Zn",["Cu²⁺","Zn²⁺","Cu"]],["أي المركبات التالية ألكين؟","C2H4",["C2H6","C3H8","CH4"]],["ما اسم المركب CH3-CH2-CH2-CH3؟","بيوتان",["بروبان","بنتان","إيثان"]],["تفاعل ماص للحرارة في حالة اتزان، فماذا يحدث عند رفع درجة الحرارة؟","ينحاز الاتزان نحو النواتج وتزداد Kc",["ينحاز الاتزان نحو المتفاعلات وتقل Kc","لا يتغير الاتزان ولا Kc","ينحاز نحو النواتج وتقل Kc"]],["أي المحاليل التالية له أعلى قيمة pH؟","محلول NaOH تركيزه 0.1 mol/L",["محلول HCl تركيزه 0.1 mol/L","ماء نقي","محلول CH3COOH تركيزه 0.1 mol/L"]]);
+var B=[{id:"home",e:"🏠",n:"بيت",c:20,t:"أساس مدينتك"},{id:"lib",e:"📚",n:"مكتبة",c:40,t:"الاتزان الكيميائي"},{id:"park",e:"🌳",n:"حديقة",c:60,t:"الأحماض والقواعد"},{id:"cafe",e:"☕",n:"مقهى",c:80,t:"الكيمياء الكهربائية"},{id:"lab",e:"🔬",n:"مختبر",c:100,t:"الهيدروكربونات"},{id:"tower",e:"🗼",n:"برج",c:140,t:"الكيمياء العضوية"},{id:"school",e:"🏫",n:"مدرسة",c:170,t:"الحسابات الكيميائية"},{id:"stadium",e:"🏟️",n:"ملعب",c:200,t:"الحركية الكيميائية"},{id:"castle",e:"🏰",n:"قلعة",c:250,t:"تاج مدينتك"}];
+var S={coins:0,built:[],miss:[],last:Date.now(),total:0,right:0,wilt:false};
+try{var r=localStorage.getItem("kc1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem("kc1",JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+S.miss=S.miss.filter(function(m){return W.some(function(w){return w[0]===m})});
+if(S.built.length&&Date.now()-S.last>2*864e5)S.wilt=true;
+S.last=Date.now();save();
+function show(p){["home","quiz","done","lesson"].forEach(function(x){$(x).classList.toggle("hide",x!==p)});window.scrollTo(0,0)}
+function render(newId){
+  $("coins").textContent=S.coins;renderSecs();
+  $("city").className="city"+(S.wilt?" wilt":"");
+  $("banner").classList.toggle("hide",!S.wilt);
+  var h="";
+  for(var i=0;i<9;i++){var b=B.find(function(x){return x.id===S.built[i]});
+    h+=b?'<div class="plot'+(b.id===newId?" new":"")+'">'+b.e+'<small>'+b.n+'</small></div>':'<div class="plot" style="opacity:.5">➕</div>'}
+  $("city").innerHTML=h;
+  var pct=S.total?Math.round(S.right/S.total*100):0;
+  $("stat").textContent="أتقنت "+S.right+" من "+S.total+" إجابة ("+pct+"٪) · أسئلة للمراجعة: "+S.miss.length;
+  $("bar").style.width=pct+"%";
+  $("shop").innerHTML=B.filter(function(b){return S.built.indexOf(b.id)<0}).map(function(b){
+    return '<button class="item" data-id="'+b.id+'"'+(S.coins<b.c||S.built.length>=9?" disabled":"")+'><b>'+b.e+'</b><span>'+b.n+'<em>'+b.t+'</em></span><strong>🪙 '+b.c+'</strong></button>'}).join("")||"<p>🎊 بنيت كل المباني!</p>";
+}
+$("shop").onclick=function(e){var el=e.target.closest(".item");if(!el||el.disabled)return;
+  var b=B.find(function(x){return x.id===el.dataset.id});if(S.coins<b.c)return;
+  S.coins-=b.c;S.built.push(b.id);save();render(b.id)};
+var Q=[],qi=0,got=0;
+function pick(){
+  var pool=W.slice().sort(function(){return Math.random()-.5});
+  pool.sort(function(a,b){return (S.miss.indexOf(b[0])>=0)-(S.miss.indexOf(a[0])>=0)});
+  return pool.slice(0,5)}
+function ask(){
+  var w=Q[qi];$("prog").textContent="سؤال "+(qi+1)+" من "+Q.length;$("pbar").style.width=(qi/Q.length*100)+"%";
+  $("qt").textContent=w[0];
+  var o=[w[1]].concat(w[2]).sort(function(){return Math.random()-.5});
+  $("opts").innerHTML=o.map(function(t){return '<button class="opt">'+t+'</button>'}).join("")}
+var SEC=[{n:"الاتزان الكيميائي",e:"⚖️",qs:[0,6,7,14],l:"<p>النظام المتزن: تفاعل عكسي تتساوى فيه سرعة التفاعل الأمامي والعكسي، فتثبت التراكيز (التفاعل لا يتوقف).</p><p>مبدأ لوشاتلييه: إذا أثّرت على نظام متزن (تركيز، ضغط، حرارة) يتحرك الاتزان ليقلل هذا التأثير.</p><ul><li>زيادة تركيز مادة ← يتجه التفاعل لاستهلاكها.</li><li>ثابت الاتزان Kc يتأثر بدرجة الحرارة فقط.</li><li>العامل الحفاز يسرّع الوصول للاتزان دون تغيير موضعه أو Kc، ولا يُستهلك.</li><li>التركيز المولاري = عدد المولات ÷ حجم المحلول باللتر، ووحدته mol/L.</li></ul>"},{n:"الأحماض والقواعد",e:"🧪",qs:[1,2,10],l:"<ul><li>حمض برونستد-لوري: مانح للبروتون (H⁺)، والقاعدة: مستقبلة له.</li><li>pH = −log[H⁺]. المحلول المتعادل عند ٢٥°م قيمته 7، والحمضي أقل من 7، والقاعدي أكثر من 7.</li><li>الحمض القوي يتأين كلياً في الماء مثل HCl وHNO3 وH2SO4، والضعيف يتأين جزئياً مثل CH3COOH وHF.</li></ul>"},{n:"الكيمياء الكهربائية",e:"⚡",qs:[3,13,11],l:"<ul><li>الأكسدة: فقد إلكترونات (يزداد عدد التأكسد). الاختزال: اكتساب إلكترونات.</li><li>في كل الخلايا الأكسدة تحدث عند الأنود.</li><li>الخلية الجلفانية: تفاعل تلقائي ينتج كهرباء، والأنود فيها سالب.</li><li>الخلية الإلكتروليتية: تيار خارجي يجبر التفاعل على الحدوث، والأنود فيها موجب.</li><li>عدد تأكسد الأكسجين في معظم مركباته سالب 2 (ما عدا البيروكسيدات).</li></ul>"},{n:"الهيدروكربونات",e:"⛽",qs:[4,8,9],l:"<p>الهيدروكربونات مركبات من الكربون والهيدروجين فقط.</p><ul><li>الألكانات (مشبعة، روابط أحادية): CnH2n+2 مثل الميثان والإيثان والبروبان.</li><li>الألكينات: رابطة ثنائية واحدة على الأقل، CnH2n.</li><li>الألكاينات: رابطة ثلاثية، CnH2n-2.</li><li>عدد الكربونات في التسمية: ميث 1، إيث 2، بروب 3، بيوت 4، بنت 5.</li></ul>"},{n:"الكيمياء العضوية",e:"🍶",qs:[5,12],l:"<ul><li>المجموعة الوظيفية: الذرة أو المجموعة التي تحدد خواص المركب.</li><li>الكحولات: OH (هيدروكسيل). الأحماض الكربوكسيلية: COOH. الألدهيدات: CHO. الأمينات: NH2.</li><li>الإستر ينتج من تفاعل حمض كربوكسيلي مع كحول (الأسترة) ويخرج ماء، ورائحته غالباً فاكهية.</li></ul>"}];
+SEC.push({n:"أسئلة تحصيلي",e:"🎯",qs:[15,16,17,18,19,20,21,22],l:"<p>أسئلة بنمط اختبار التحصيلي، مع نصائح للحل.</p><ul><li>اقرأ السؤال كاملاً وحدد المطلوب والوحدة قبل أي حل.</li><li>قوانين تحفظها: عدد المولات = التركيز × الحجم باللتر، وpH = −log[H⁺]، وpH + pOH = 14 عند ٢٥°م.</li><li>استبعد الخيارات الخاطئة أولاً ثم اختر الأقرب، ولا تترك سؤالاً بدون إجابة.</li><li>راجع القواعد: الأكسدة عند الأنود، والصيغ العامة للهيدروكربونات، ومبدأ لوشاتلييه.</li></ul>"});
+var cur=0;
+function renderSecs(){$("secs").innerHTML=SEC.map(function(s,i){var d=(S.sd||{})[i];return '<button class="item" data-i="'+i+'"><b>'+s.e+'</b><span>'+s.n+'<em>'+(d!==undefined?'أفضل نتيجة: '+d+' من '+s.qs.length:s.qs.length+' أسئلة')+'</em></span><strong>›</strong></button>'}).join("")}
+$("secs").onclick=function(e){var el=e.target.closest(".item");if(!el)return;cur=+el.dataset.i;var s=SEC[cur];$("lt").textContent=s.e+" "+s.n;$("lb").innerHTML=s.l;playScenes(lessonScenes(s),function(){show("lesson")})};
+$("lgo").onclick=function(){Q=SEC[cur].qs.map(function(i){return W[i]}).sort(function(){return Math.random()-.5});qi=0;got=0;show("quiz");ask()};
+$("lback").onclick=function(){show("home");render()};
+$("lvid").onclick=function(){playScenes(lessonScenes(SEC[cur]))};
+var IS=[["🏙️","مرحباً بك في مدينة المعرفة","مدينتك تكبر كلما تعلمت أكثر"],["📖","اختر درساً","اقرأ الشرح القصير أولاً، ثم انتقل للأسئلة"],["✅","جاوب الأسئلة","كل إجابة صحيحة تعطيك ١٠ عملات 🪙"],["🏗️","ابنِ مدينتك","اشترِ مباني بالعملات: بيت، مكتبة، مختبر، قلعة..."],["🥀","لا تغب طويلاً","بعد يومين بدون مراجعة تذبل المدينة، وتحييها بإكمال درس"]];
+var INTRO=IS,afterFn=null,it=null,ii=0,paused=false;
+function playScenes(a,f){IS=a;afterFn=f||null;playIntro()}
+function tick(){clearTimeout(it);var d=3000+IS[ii][2].length*45;it=setTimeout(function(){if(paused)tick();else nextScene()},d)}
+function lessonScenes(s){var d=document.createElement("div");d.innerHTML=s.l;var n=0,a=[[s.e,s.n,"فيديو قصير: أهم ما تحتاجه في هذا الدرس"]];Array.prototype.forEach.call(d.children,function(el){if(el.tagName==="UL")Array.prototype.forEach.call(el.children,function(li){n++;a.push(["💡","نقطة مهمة "+n,li.textContent])});else a.push(["📌","فكرة الدرس",el.textContent])});a.push(["✏️","جاهز؟","الآن جرّب أسئلة الدرس"]);return a}
+function scene(){var s=IS[ii],c=$("isc");$("ie").textContent=s[0];$("ih").textContent=s[1];$("ip").textContent=s[2];c.classList.remove("in");void c.offsetWidth;c.classList.add("in");$("idots").innerHTML=IS.map(function(_,k){return '<i'+(k<=ii?' class="on"':'')+'></i>'}).join("");tick()}
+function nextScene(){if(ii<IS.length-1){ii++;scene()}else endIntro()}
+function playIntro(){ii=0;paused=false;$("intro").classList.remove("hide");$("ipause").textContent="⏸";scene()}
+function endIntro(){clearTimeout(it);var f=afterFn;afterFn=null;if(f)setTimeout(f,0);$("intro").classList.add("hide");S.seen=1;save()}
+$("iskip").onclick=endIntro;
+$("ipause").onclick=function(){paused=!paused;this.textContent=paused?"▶":"⏸"};
+$("isc").onclick=nextScene;
+$("replay").onclick=function(){playScenes(INTRO)};
+if(!S.seen)playIntro();
+$("quit").onclick=function(){show("home");render()};
+$("opts").onclick=function(e){var b=e.target.closest(".opt");if(!b||b.disabled)return;
+  var w=Q[qi],ok=b.textContent===w[1];
+  Array.prototype.forEach.call($("opts").children,function(x){x.disabled=true;if(x.textContent===w[1])x.classList.add("ok")});
+  if(!ok)b.classList.add("no");
+  S.total++;
+  if(ok){got++;S.right++;S.coins+=10;S.miss=S.miss.filter(function(m){return m!==w[0]})}
+  else if(S.miss.indexOf(w[0])<0)S.miss.push(w[0]);
+  save();
+  setTimeout(function(){qi++;qi<Q.length?ask():finish()},ok?600:1300)};
+function finish(){
+  var healed=S.wilt&&got>=Math.ceil(Q.length*.6);if(healed)S.wilt=false;S.sd=S.sd||{};S.sd[cur]=Math.max(S.sd[cur]||0,got);save();
+  $("de").textContent=healed?"🌱":got>=4?"🎉":"💪";
+  $("dt").textContent="أجبت "+got+" من "+Q.length+" بشكل صحيح";
+  $("dp").textContent=(healed?"رجعت الحياة لمدينتك! ":"")+"كسبت 🪙 "+got*10+(S.miss.length?" · الأسئلة الخاطئة ستظهر لك مرة ثانية للمراجعة.":"");
+  show("done")}
+$("back").onclick=function(){show("home");render()};
+render();
+</script>
+</body>
+</html>
